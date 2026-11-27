@@ -28,6 +28,7 @@
 | [`practice06-simple-adapter`](https://github.com/Cennge/android-dev/tree/practice06-simple-adapter) | Практика — ListView + `SimpleAdapter`, круглі картинки з інтернету (Glide + CircleImageView), Java |
 | [`practice07-notification`](https://github.com/Cennge/android-dev/tree/practice07-notification) | Практика — сповіщення зі своїм заголовком і описом, Java |
 | [`practice08-rating-dialog`](https://github.com/Cennge/android-dev/tree/practice08-rating-dialog) | Практика — діалог «Tell us what you think» з рейтинг-баром після 3-го входу, Java |
+| [`practice09-flag`](https://github.com/Cennge/android-dev/tree/practice09-flag) | Практика — прапор США графічними примітивами Canvas (без drawBitmap), Java |
 
 ## Що було на занятті і що додано
 
