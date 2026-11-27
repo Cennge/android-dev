@@ -27,6 +27,7 @@
 | [`practice05-wishlist`](https://github.com/Cennge/android-dev/tree/practice05-wishlist) | Практика — «Список бажань»: фото + опис, 5 пунктів |
 | [`practice06-simple-adapter`](https://github.com/Cennge/android-dev/tree/practice06-simple-adapter) | Практика — ListView + `SimpleAdapter`, круглі картинки з інтернету (Glide + CircleImageView), Java |
 | [`practice07-notification`](https://github.com/Cennge/android-dev/tree/practice07-notification) | Практика — сповіщення зі своїм заголовком і описом, Java |
+| [`practice08-rating-dialog`](https://github.com/Cennge/android-dev/tree/practice08-rating-dialog) | Практика — діалог «Tell us what you think» з рейтинг-баром після 3-го входу, Java |
 
 ## Що було на занятті і що додано
 
