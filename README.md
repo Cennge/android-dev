@@ -1,32 +1,25 @@
-# Практика — діалог «Tell us what you think»
+# Практика — прапор графічними примітивами
 
-Завдання: діалог «Tell us what you think» з рейтинг-баром (кастомна верстка). 1–3 зірки → діалог фідбеку
-(«чи не хотіли б ви написати, що саме не так?»), 4–5 зірок → діалог з переходом у Google Play на улюблений
-застосунок. Діалог з'являється після 3-го входу в програму.
+Завдання: намалювати графічними примітивами прапор однієї з країн (Бразилія, Канада, США, Мексика, Беліз).
+Готові зображення і `drawBitmap` використовувати не можна.
 
-| 3-й вхід — діалог | 1–3 зірки | Фідбек |
-|:---:|:---:|:---:|
-| ![Діалог](screenshots/02_rate_dialog.png) | ![2 зірки](screenshots/03_two_stars.png) | ![Фідбек](screenshots/04_feedback.png) |
+Обрано **США**.
 
-| 2-й вхід | 4–5 зірок | Google Play |
-|:---:|:---:|:---:|
-| ![2-й вхід](screenshots/01_launch2.png) | ![5 зірок](screenshots/05_five_stars.png) | ![Google Play](screenshots/06_play_dialog.png) |
+<img src="screenshots/01_flag.png" width="300" alt="Прапор США">
 
 ## Рішення
 
-Код — [`MainActivity.java`](app/src/main/java/com/example/android_proj/MainActivity.java) (Java):
+Код — [`UsaFlagView.java`](app/src/main/java/com/example/android_proj/UsaFlagView.java): власний `View`,
+усе малюється в `onDraw(Canvas)`:
 
-- **лічильник входів** у `SharedPreferences`; на 3-му вході (і далі, поки не оцінено) діалог показується сам,
-  поворот екрана не рахується як новий вхід;
-- **кастомна верстка** — [`dialog_rate.xml`](app/src/main/res/layout/dialog_rate.xml): `RatingBar`
-  у кольорах теми, підпис під зірками («Жахливо 😞» … «Чудово 😍»), кнопка «Оцінити» активна після вибору;
-  `AlertDialog.Builder().setView(...)` з прозорим вікном, щоб був видно власний фон;
-- **1–3 зірки** → [`dialog_feedback.xml`](app/src/main/res/layout/dialog_feedback.xml) з полем для відгуку;
-- **4–5 зірок** → [`dialog_play.xml`](app/src/main/res/layout/dialog_play.xml), кнопка відкриває
-  `market://details?id=org.telegram.messenger` (якщо Google Play немає — сторінку в браузері);
-- кнопки «Показати діалог зараз» і «Скинути лічильник» — для перевірки.
+- біле тло і 7 червоних смуг — `drawRect`;
+- синій кантон (7/13 висоти × 0.76) — `drawRect`;
+- 50 зірок у 9 рядах (по черзі 6 і 5) — `drawPath`, зірка будується з 10 вершин
+  на зовнішньому і внутрішньому колі;
+- пропорції й розміри за офіційною специфікацією (висота 1 : ширина 1.9), `onMeasure` тримає співвідношення.
+
+Без готових зображень і без `drawBitmap`.
 
 ## Запуск
 
 Android Studio → **Run** (Android 13 / API 33+), або `./gradlew installDebug` (JDK 21).
-Щоб побачити автоматичний показ — закрити й відкрити застосунок 3 рази.

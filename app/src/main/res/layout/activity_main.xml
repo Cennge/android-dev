@@ -4,56 +4,65 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            style="@style/Cennge.Text.Display"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/title" />
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_card"
             android:orientation="vertical"
             android:padding="20dp">
 
             <TextView
-                android:id="@+id/launchCount"
-                style="@style/Cennge.Text.Title"
+                style="@style/Cennge.Text.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="24sp" />
+                android:layout_marginTop="4dp"
+                android:text="@string/label" />
 
             <TextView
-                android:id="@+id/hint"
-                style="@style/Cennge.Text.Body"
+                style="@style/Cennge.Text.Display"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp" />
+                android:layout_marginTop="6dp"
+                android:text="@string/title" />
+
+            <TextView
+                style="@style/Cennge.Text.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/subtitle" />
+
+            <!-- прапор, намальований на Canvas -->
+            <com.example.android_proj.UsaFlagView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:contentDescription="@string/title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/Cennge.Text.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/how_title" />
+
+                <TextView
+                    style="@style/Cennge.Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/how_text" />
+            </LinearLayout>
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/btnShow"
-            style="@style/Cennge.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="24dp"
-            android:text="@string/show_now" />
-
-        <TextView
-            android:id="@+id/btnReset"
-            style="@style/Cennge.Button.Default"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:text="@string/reset" />
-    </LinearLayout>
+    </ScrollView>
 </FrameLayout>

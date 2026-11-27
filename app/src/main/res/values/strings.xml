@@ -1,36 +1,8 @@
 <resources>
-    <string name="app_name">Практика · Оцінка</string>
-    <string name="title">Оцінка застосунку</string>
-    <string name="launch_count">Вхід № %1$d</string>
-    <string name="hint_wait">Діалог «Tell us what you think» з\'явиться автоматично після 3-го входу. Залишилось входів: %1$d</string>
-    <string name="hint_rated">Ви вже оцінили застосунок — діалог більше не показується автоматично</string>
-    <string name="hint_shown">Це 3-й або пізніший вхід — діалог показано</string>
-    <string name="show_now">Показати діалог зараз</string>
-    <string name="reset">Скинути лічильник</string>
-    <string name="reset_done">Лічильник скинуто. Перезапустіть застосунок 3 рази</string>
-
-    <string name="rate_title">Tell us what you think</string>
-    <string name="rate_text">Як вам наш застосунок? Ваша оцінка допоможе зробити його кращим.</string>
-    <string name="later">Пізніше</string>
-    <string name="rate">Оцінити</string>
-    <string-array name="rating_labels">
-        <item>Торкніться зірочки</item>
-        <item>Жахливо 😞</item>
-        <item>Погано 😕</item>
-        <item>Нормально 😐</item>
-        <item>Добре 🙂</item>
-        <item>Чудово 😍</item>
-    </string-array>
-
-    <string name="feedback_title">Нам шкода 😔</string>
-    <string name="feedback_text">Чи не хотіли б ви написати, що саме не так?</string>
-    <string name="feedback_hint">Що нам покращити?</string>
-    <string name="feedback_empty">Напишіть хоча б кілька слів</string>
-    <string name="cancel">Ні, дякую</string>
-    <string name="send">Надіслати</string>
-    <string name="feedback_thanks">Дякуємо за відгук! Ми все виправимо 🙏</string>
-
-    <string name="play_title">Дякуємо! 🎉</string>
-    <string name="play_text">Радіємо, що вам подобається! Перейдіть у Google Play і подивіться наш улюблений застосунок — Telegram.</string>
-    <string name="go_play">Перейти в Google Play</string>
+    <string name="app_name">Практика · Прапор</string>
+    <string name="label">Canvas · графічні примітиви</string>
+    <string name="title">Прапор США</string>
+    <string name="subtitle">Без готових зображень і без drawBitmap — тільки drawRect і drawPath</string>
+    <string name="how_title">Як намальовано</string>
+    <string name="how_text">• біле тло і 7 червоних смуг — drawRect\n• синій кантон 7/13 висоти × 0.76 — drawRect\n• 50 зірок у 9 рядах (6 і 5 по черзі) — drawPath з 10 вершин\n• пропорції 1 : 1.9 за офіційною специфікацією</string>
 </resources>
