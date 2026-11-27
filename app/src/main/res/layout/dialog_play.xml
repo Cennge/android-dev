@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- діалог для оцінки 4–5 зірок: перехід у Google Play -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_icon_circle"
+        android:gravity="center"
+        android:text="💛"
+        android:textSize="34sp" />
+
+    <TextView
+        android:id="@+id/stars"
+        style="@style/Cennge.Text.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="18sp" />
+
+    <TextView
+        style="@style/Cennge.Text.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/play_title"
+        android:textSize="22sp" />
+
+    <TextView
+        style="@style/Cennge.Text.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="@string/play_text" />
+
+    <TextView
+        android:id="@+id/btnPlay"
+        style="@style/Cennge.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="24dp"
+        android:text="@string/go_play" />
+
+    <TextView
+        android:id="@+id/btnLater"
+        style="@style/Cennge.Button.Faded"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:text="@string/later" />
+</LinearLayout>

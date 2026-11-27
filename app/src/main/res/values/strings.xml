@@ -1,12 +1,36 @@
 <resources>
-    <string name="app_name">Практика · Сповіщення</string>
-    <string name="title">Сповіщення</string>
-    <string name="subtitle">Введи заголовок і текст — і надішли собі сповіщення</string>
-    <string name="label_title">Заголовок</string>
-    <string name="label_text">Опис</string>
-    <string name="default_title">Моє перше сповіщення 🔔</string>
-    <string name="default_text">Це моє власне сповіщення з практики з Android. Домашку зроблено, можна йти пити каву ☕</string>
-    <string name="send">Надіслати сповіщення</string>
-    <string name="channel_name">Практика</string>
-    <string name="no_permission">Дозволь сповіщення в налаштуваннях</string>
+    <string name="app_name">Практика · Оцінка</string>
+    <string name="title">Оцінка застосунку</string>
+    <string name="launch_count">Вхід № %1$d</string>
+    <string name="hint_wait">Діалог «Tell us what you think» з\'явиться автоматично після 3-го входу. Залишилось входів: %1$d</string>
+    <string name="hint_rated">Ви вже оцінили застосунок — діалог більше не показується автоматично</string>
+    <string name="hint_shown">Це 3-й або пізніший вхід — діалог показано</string>
+    <string name="show_now">Показати діалог зараз</string>
+    <string name="reset">Скинути лічильник</string>
+    <string name="reset_done">Лічильник скинуто. Перезапустіть застосунок 3 рази</string>
+
+    <string name="rate_title">Tell us what you think</string>
+    <string name="rate_text">Як вам наш застосунок? Ваша оцінка допоможе зробити його кращим.</string>
+    <string name="later">Пізніше</string>
+    <string name="rate">Оцінити</string>
+    <string-array name="rating_labels">
+        <item>Торкніться зірочки</item>
+        <item>Жахливо 😞</item>
+        <item>Погано 😕</item>
+        <item>Нормально 😐</item>
+        <item>Добре 🙂</item>
+        <item>Чудово 😍</item>
+    </string-array>
+
+    <string name="feedback_title">Нам шкода 😔</string>
+    <string name="feedback_text">Чи не хотіли б ви написати, що саме не так?</string>
+    <string name="feedback_hint">Що нам покращити?</string>
+    <string name="feedback_empty">Напишіть хоча б кілька слів</string>
+    <string name="cancel">Ні, дякую</string>
+    <string name="send">Надіслати</string>
+    <string name="feedback_thanks">Дякуємо за відгук! Ми все виправимо 🙏</string>
+
+    <string name="play_title">Дякуємо! 🎉</string>
+    <string name="play_text">Радіємо, що вам подобається! Перейдіть у Google Play і подивіться наш улюблений застосунок — Telegram.</string>
+    <string name="go_play">Перейти в Google Play</string>
 </resources>
