@@ -29,6 +29,7 @@
 | [`practice07-notification`](https://github.com/Cennge/android-dev/tree/practice07-notification) | Практика — сповіщення зі своїм заголовком і описом, Java |
 | [`practice08-rating-dialog`](https://github.com/Cennge/android-dev/tree/practice08-rating-dialog) | Практика — діалог «Tell us what you think» з рейтинг-баром після 3-го входу, Java |
 | [`practice09-flag`](https://github.com/Cennge/android-dev/tree/practice09-flag) | Практика — прапор США графічними примітивами Canvas (без drawBitmap), Java |
+| [`practice10-chart`](https://github.com/Cennge/android-dev/tree/practice10-chart) | Практика — лінійна і стовпчаста діаграми (MPAndroidChart): курс біткоїна і долара, Java |
 
 ## Що було на занятті і що додано
 
