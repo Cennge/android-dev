@@ -1,8 +1,10 @@
 <resources>
-    <string name="app_name">Практика · Прапор</string>
-    <string name="label">Canvas · графічні примітиви</string>
-    <string name="title">Прапор США</string>
-    <string name="subtitle">Без готових зображень і без drawBitmap — тільки drawRect і drawPath</string>
-    <string name="how_title">Як намальовано</string>
-    <string name="how_text">• біле тло і 7 червоних смуг — drawRect\n• синій кантон 7/13 висоти × 0.76 — drawRect\n• 50 зірок у 9 рядах (6 і 5 по черзі) — drawPath з 10 вершин\n• пропорції 1 : 1.9 за офіційною специфікацією</string>
+    <string name="app_name">Практика · Діаграми</string>
+    <string name="label">MPAndroidChart</string>
+    <string name="title">Діаграми</string>
+    <string name="btc_title">Курс біткоїна</string>
+    <string name="btc_subtitle">Лінійна · 2013–2025, ціна на кінець року, USD</string>
+    <string name="usd_title">Курс долара</string>
+    <string name="usd_subtitle">Стовпчаста · 1996–2025, курс НБУ на кінець року, ₴ за $1</string>
+    <string name="hint">Торкніться точки або стовпчика, щоб побачити значення. Діаграми можна масштабувати жестом.</string>
 </resources>
