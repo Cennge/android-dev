@@ -1,24 +1,23 @@
-# Практика — лінійна і стовпчаста діаграми
+# Практика — анімація на актівіті
 
-Завдання: створити лінійну / стовпчасту діаграму з довільними даними за допомогою будь-якої сторонньої бібліотеки.
+Завдання: обрати якусь безкоштовну анімацію, поставити її на актівіті.
 
-Бібліотека — [MPAndroidChart](https://github.com/PhilJay/MPAndroidChart) (підключена через JitPack).
+Анімація — безкоштовна «Rocket» з [LottieFiles](https://lottiefiles.com) (240 кадрів, 30 fps),
+відтворюється бібліотекою [Lottie](https://github.com/airbnb/lottie-android) від Airbnb.
 
-| Обидві діаграми | Стовпчаста повністю |
-|:---:|:---:|
-| ![Діаграми](screenshots/01_charts.png) | ![Стовпчаста](screenshots/02_bar_chart.png) |
+| Анімація | Інший кадр | Пауза, швидкість ×2 |
+|:---:|:---:|:---:|
+| ![Анімація](screenshots/01_animation.png) | ![Кадр](screenshots/02_frame.png) | ![Пауза](screenshots/03_paused.png) |
 
 ## Рішення
 
-Код — [`MainActivity.java`](app/src/main/java/com/example/android_proj/MainActivity.java) (Java):
-
-- **лінійна** (`LineChart`) — курс біткоїна 2013–2025, ціна на кінець року в USD:
-  плавна лінія (`HORIZONTAL_BEZIER`), градієнтна заливка, точки;
-- **стовпчаста** (`BarChart`) — курс долара 1996–2025, офіційний курс НБУ на кінець року, ₴ за $1;
-- спільне оформлення під темну тему: шкала праворуч, роки знизу, без легенди;
-- натискання на точку / стовпчик показує рік і значення над діаграмою, масштабування жестом по осі X.
-
-Дані зашиті в коді масивами (значення округлені; 2025 рік — приблизно).
+- файл анімації — [`res/raw/rocket.json`](app/src/main/res/raw/rocket.json);
+- на екрані — `LottieAnimationView` з `lottie_rawRes`, `lottie_autoPlay`, `lottie_loop`
+  ([`activity_main.xml`](app/src/main/res/layout/activity_main.xml));
+- [`MainActivity.java`](app/src/main/java/com/example/android_proj/MainActivity.java) (Java):
+  - кнопка **Пауза / Відтворити** — `pauseAnimation()` / `resumeAnimation()`;
+  - кнопка **Швидкість** перемикає ×1 → ×2 → ×0.5 (`setSpeed`);
+  - повзунок показує прогрес анімації (`addAnimatorUpdateListener`) і перемотує її вручну (`setProgress`).
 
 ## Запуск
 
