@@ -1,10 +1,11 @@
 <resources>
-    <string name="app_name">Практика · Діаграми</string>
-    <string name="label">MPAndroidChart</string>
-    <string name="title">Діаграми</string>
-    <string name="btc_title">Курс біткоїна</string>
-    <string name="btc_subtitle">Лінійна · 2013–2025, ціна на кінець року, USD</string>
-    <string name="usd_title">Курс долара</string>
-    <string name="usd_subtitle">Стовпчаста · 1996–2025, курс НБУ на кінець року, ₴ за $1</string>
-    <string name="hint">Торкніться точки або стовпчика, щоб побачити значення. Діаграми можна масштабувати жестом.</string>
+    <string name="app_name">Практика · Анімація</string>
+    <string name="label">Lottie</string>
+    <string name="title">Анімація</string>
+    <string name="anim_title">Запуск ракети 🚀</string>
+    <string name="anim_source">Безкоштовна анімація з LottieFiles · 240 кадрів, 30 fps</string>
+    <string name="pause">Пауза</string>
+    <string name="play">Відтворити</string>
+    <string name="speed">Швидкість ×%1$s</string>
+    <string name="hint">Повзунок перемотує анімацію вручну, кнопка швидкості перемикає ×0.5 / ×1 / ×2.</string>
 </resources>

@@ -38,7 +38,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
-    implementation(libs.mpandroidchart)
+    implementation(libs.lottie)
 
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
