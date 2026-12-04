@@ -298,7 +298,12 @@ fun smoothPath(pts: List<Offset>) = Path().apply {
  * Стиль «від руки» для фігур: контур трохи «тремтить» (плавний шум зі стабільним seed фігури),
  * а замкнений контур заходить трохи далі за початок, як справжній росчерк.
  */
-private fun DrawScope.sketch(poly: List<Offset>, closed: Boolean, color: Color, sw: Float, seed: Int) {
+private fun DrawScope.sketch(input: List<Offset>, closed: Boolean, color: Color, sw: Float, seed: Int) {
+    // замкнений контур починаємо з середини першої сторони, а не з гострого кута — тоді перехльост рівний
+    val poly = if (closed && input.size in 3..12) {
+        val mid = (input[0] + input[1]) / 2f
+        listOf(mid) + input.drop(1) + input[0]
+    } else input
     val rnd = Random(seed)
     val p1 = rnd.nextFloat() * 6.28f
     val p2 = rnd.nextFloat() * 6.28f

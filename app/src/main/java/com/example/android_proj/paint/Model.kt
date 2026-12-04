@@ -120,7 +120,7 @@ class Theme(val dark: Boolean) {
     fun pattern(p: Palette) = lerp(solid(p), canvas, 0.35f)
     fun highlight(p: Palette) = if (dark) lerp(solid(p), Color.White, 0.1f) else lerp(solid(p), Color.White, 0.15f)
     fun note(p: Palette) = if (dark) lerp(solid(p), Color(0xFF101011), 0.35f) else lerp(solid(p), Color.White, 0.45f)
-    fun noteText(p: Palette) = if (note(p).luminance() > 0.45f) Color(0xFF1D1D1D) else Color(0xFFF7F7F7)
+    fun noteText(p: Palette) = if (note(p).luminance() > 0.22f) Color(0xFF1D1D1D) else Color(0xFFF7F7F7)
 }
 
 // ---------------------------------------------------------------- збереження в JSON
