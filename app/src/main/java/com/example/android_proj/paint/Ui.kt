@@ -211,7 +211,7 @@ fun PaintApp(editor: EditorState) {
             EditOverlay(editor, theme)
 
             Box(Modifier.fillMaxSize().safeDrawingPadding().padding(8.dp)) {
-                TopLeftPanel(editor, theme, Modifier.align(Alignment.TopStart), pickImage, export)
+                TopLeftPanel(editor, theme, Modifier.align(Alignment.TopStart), pickImage, export) { showStyles = false; showMore = false }
 
                 Column(Modifier.align(Alignment.TopEnd), horizontalAlignment = Alignment.End) {
                     StyleButton(editor, theme, showStyles) { showStyles = !showStyles; showMore = false }
@@ -405,13 +405,16 @@ private fun Btn(
 }
 
 @Composable
-private fun TopLeftPanel(editor: EditorState, theme: Theme, modifier: Modifier, onImage: () -> Unit, onExport: (Boolean) -> Unit) {
+private fun TopLeftPanel(
+    editor: EditorState, theme: Theme, modifier: Modifier,
+    onImage: () -> Unit, onExport: (Boolean) -> Unit, closePopovers: () -> Unit,
+) {
     var menu by remember { mutableStateOf(false) }
     var actions by remember { mutableStateOf(false) }
     Panel(theme, modifier) {
         Row(Modifier.padding(4.dp)) {
             Box {
-                Btn(theme, selected = menu, soft = true, onClick = { menu = true }) { Ico(Ic.MENU, it) }
+                Btn(theme, selected = menu, soft = true, onClick = { closePopovers(); menu = true }) { Ico(Ic.MENU, it) }
                 MainMenu(editor, theme, menu, { menu = false }, onImage, onExport)
             }
             Btn(theme, enabled = editor.canUndo, onClick = editor::undo) { Ico(Ic.UNDO, it) }
@@ -420,7 +423,7 @@ private fun TopLeftPanel(editor: EditorState, theme: Theme, modifier: Modifier, 
                 Btn(theme, onClick = editor::deleteSelected) { Ico(Ic.TRASH, it) }
                 Btn(theme, onClick = editor::duplicate) { Ico(Ic.DUPLICATE, it) }
                 Box {
-                    Btn(theme, selected = actions, soft = true, onClick = { actions = true }) { Ico(Ic.DOTS, it) }
+                    Btn(theme, selected = actions, soft = true, onClick = { closePopovers(); actions = true }) { Ico(Ic.DOTS, it) }
                     Menu(theme, actions, { actions = false }) {
                         MenuRow(theme, "На передній план") { actions = false; editor.bringToFront() }
                         MenuRow(theme, "Вище") { actions = false; editor.bringForward() }
