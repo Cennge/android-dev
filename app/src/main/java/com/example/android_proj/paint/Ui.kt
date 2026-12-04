@@ -17,6 +17,8 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,8 +38,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -45,7 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,6 +64,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -134,6 +135,15 @@ fun PaintApp(editor: EditorState) {
             if (name in images) continue
             withContext(Dispatchers.IO) { Storage.loadImage(ctx, name) }?.let { images[name] = it }
         }
+    }
+
+    // текст, який редагують, не повинен ховатися під клавіатурою
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val editingHeight = editor.editingId?.let { editor.shapeById(it)?.h }
+    LaunchedEffect(editor.editingId, imeBottom, editingHeight) {
+        val id = editor.editingId ?: return@LaunchedEffect
+        val reserve = (if (imeBottom > 0) 72f else 88f) * density.density
+        editor.ensureVisible(id, editor.viewH - imeBottom - reserve)
     }
 
     // анімація згасання лазерної указки
@@ -500,22 +510,8 @@ private fun StylePanel(editor: EditorState, theme: Theme) {
 
             // прозорість: 5 кроків, як у tldraw
             val steps = listOf(0.1f, 0.25f, 0.5f, 0.75f, 1f)
-            var value by remember(st.opacity) { mutableFloatStateOf(steps.indexOfFirst { it >= st.opacity - 0.01f }.coerceAtLeast(0).toFloat()) }
-            Slider(
-                value = value,
-                onValueChange = { value = it },
-                onValueChangeFinished = { val o = steps[value.roundToInt()]; editor.applyStyle { it.copy(opacity = o) } },
-                valueRange = 0f..4f,
-                steps = 3,
-                colors = SliderDefaults.colors(
-                    thumbColor = theme.text,
-                    activeTrackColor = theme.text,
-                    inactiveTrackColor = theme.hover,
-                    activeTickColor = theme.panel,
-                    inactiveTickColor = theme.muted,
-                ),
-                modifier = Modifier.padding(horizontal = 8.dp).height(36.dp),
-            )
+            val current = steps.indexOfFirst { it >= st.opacity - 0.01f }.coerceAtLeast(0)
+            OpacitySlider(theme, current) { i -> editor.applyStyle { it.copy(opacity = steps[i]) } }
 
             HorizontalDivider(Modifier.padding(vertical = 4.dp), color = theme.divider)
             Row {
@@ -540,6 +536,41 @@ private fun StylePanel(editor: EditorState, theme: Theme) {
                 }
             }
         }
+    }
+}
+
+/** Тонкий повзунок прозорості з 5 кроками. */
+@Composable
+private fun OpacitySlider(theme: Theme, index: Int, onPick: (Int) -> Unit) {
+    var pos by remember(index) { mutableIntStateOf(index) }
+    Canvas(
+        Modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .padding(horizontal = 16.dp)
+            .pointerInput(Unit) {
+                fun pick(x: Float) = (x / size.width * 4f).roundToInt().coerceIn(0, 4)
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    pos = pick(down.position.x)
+                    down.consume()
+                    while (true) {
+                        val c = awaitPointerEvent().changes.first()
+                        if (!c.pressed) break
+                        pos = pick(c.position.x)
+                        c.consume()
+                    }
+                    onPick(pos)
+                }
+            },
+    ) {
+        val y = size.height / 2f
+        val x = size.width * pos / 4f
+        val track = 4.dp.toPx()
+        drawLine(theme.hover, Offset(0f, y), Offset(size.width, y), track, StrokeCap.Round)
+        drawLine(theme.muted, Offset(0f, y), Offset(x, y), track, StrokeCap.Round)
+        drawCircle(theme.panel, 9.dp.toPx(), Offset(x, y))
+        drawCircle(theme.text, 7.dp.toPx(), Offset(x, y))
     }
 }
 

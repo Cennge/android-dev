@@ -191,6 +191,17 @@ class EditorState {
 
     fun resetZoom() = zoomAt(viewCenter, 1f / zoom)
 
+    /** Зсуває полотно так, щоб фігура була видна над клавіатурою (низ видимої області — [bottomPx]). */
+    fun ensureVisible(id: String, bottomPx: Float) {
+        val s = index[id] ?: return
+        val b = pageBounds(s, find).inflate(12f)
+        val top = toScreen(b.topLeft).y
+        val bottom = toScreen(b.bottomRight).y
+        val minTop = 72f * density
+        if (bottom > bottomPx) panY -= min(bottom - bottomPx, max(0f, top - minTop))
+        else if (top < minTop) panY += minTop - top
+    }
+
     fun zoomToFit() {
         val b = shapes.map { pageBounds(it, find) }.reduceOrNull { a, r -> a.union(r) } ?: run {
             zoom = 1f; panX = viewW / 2f; panY = viewH / 2f; return
