@@ -35,6 +35,7 @@
 | [`practice10-chart`](https://github.com/Cennge/android-dev/tree/practice10-chart) | Практика — лінійна і стовпчаста діаграми (MPAndroidChart): курс біткоїна і долара, Java |
 | [`practice11-lottie`](https://github.com/Cennge/android-dev/tree/practice11-lottie) | Практика — безкоштовна Lottie-анімація на актівіті |
 | [`practice12-broadcast`](https://github.com/Cennge/android-dev/tree/practice12-broadcast) | Практика — два застосунки: broadcast з айді і ресівер, що працює навіть у закритому застосунку, Java |
+| [`practice13-hardware-keys`](https://github.com/Cennge/android-dev/tree/practice13-hardware-keys) | Практика — апаратні клавіші гучності рухають персонажа по платформі (`BroadcastReceiver`), Java |
 
 ## Можливості
 
