@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Відправник</string>
+    <string name="title">Відправник</string>
+    <string name="subtitle">Надсилає широкомовне повідомлення з певним айді</string>
+    <string name="label_text">Текст повідомлення</string>
+    <string name="default_text">Привіт з першого застосунку!</string>
+    <string name="send">Надіслати (айді 42)</string>
+    <string name="send_other">Надіслати з іншим айді (99)</string>
+    <string name="hint_other">Айді 99 ресівер не слухає, тож нічого не станеться.</string>
+    <string name="sent">Надіслано о %1$s\n%2$s</string>
+</resources>

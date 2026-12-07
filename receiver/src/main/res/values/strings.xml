@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Отримувач</string>
+    <string name="title">Отримувач</string>
+    <string name="subtitle">Перехоплює повідомлення з айді 42, навіть коли закритий</string>
+    <string name="label_count">Перехоплено повідомлень</string>
+    <string name="label_last">Останнє повідомлення</string>
+    <string name="empty">Ще нічого не було. Закрий цей застосунок і натисни кнопку у «Відправнику».</string>
+    <string name="channel_name">Перехоплені повідомлення</string>
+    <string name="notification_title">Перехоплено повідомлення 42</string>
+    <string name="state_open">застосунок був відкритий</string>
+    <string name="state_closed">застосунок був закритий</string>
+</resources>
