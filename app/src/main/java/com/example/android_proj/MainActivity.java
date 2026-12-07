@@ -1,91 +1,77 @@
 package com.example.android_proj;
 
-import android.Manifest;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.content.pm.PackageManager;
+import android.media.AudioManager;
 import android.os.Bundle;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.view.KeyEvent;
+import android.view.View;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
-import androidx.core.app.NotificationManagerCompat;
-import androidx.core.content.ContextCompat;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements VolumeKeyReceiver.Listener {
 
-    private static final String CHANNEL_ID = "practice_channel";
-    private static final int NOTIFICATION_ID = 1;
+    private static final int STEP_DP = 48;
 
-    private EditText editTitle;
-    private EditText editText;
+    private final VolumeKeyReceiver receiver = new VolumeKeyReceiver(this);
 
-    // з Android 13 на сповіщення потрібен дозвіл POST_NOTIFICATIONS
-    private final ActivityResultLauncher<String> permissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) {
-                    showNotification();
-                } else {
-                    Toast.makeText(this, R.string.no_permission, Toast.LENGTH_SHORT).show();
-                }
-            });
+    private View platform;
+    private View hero;
+    private float targetX; // куди йде персонаж; рахуємо від неї, щоб швидкі натискання не губилися
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        editTitle = findViewById(R.id.editTitle);
-        editText = findViewById(R.id.editText);
-
-        createChannel();
-
-        findViewById(R.id.btnSend).setOnClickListener(v -> {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                    == PackageManager.PERMISSION_GRANTED) {
-                showNotification();
-            } else {
-                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-            }
-        });
+        platform = findViewById(R.id.platform);
+        hero = findViewById(R.id.hero);
     }
 
-    /** Канал сповіщень (обов'язковий з Android 8). */
-    private void createChannel() {
-        NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH);
-        getSystemService(NotificationManager.class).createNotificationChannel(channel);
+    @Override
+    protected void onStart() {
+        super.onStart();
+        receiver.start(this);
     }
 
-    /** Створює сповіщення з моїм заголовком і описом. */
-    private void showNotification() {
-        String title = editTitle.getText().toString();
-        String text = editText.getText().toString();
+    @Override
+    protected void onStop() {
+        super.onStop();
+        receiver.stop(this);
+    }
 
-        // натискання на сповіщення відкриває застосунок
-        Intent intent = new Intent(this, MainActivity.class)
-                .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(title)
-                .setContentText(text)
-                .setStyle(new NotificationCompat.BigTextStyle().bigText(text)) // довгий опис повністю
-                .setColor(ContextCompat.getColor(this, R.color.cennge_primary))
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setContentIntent(pendingIntent)
-                .setAutoCancel(true);
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED) {
-            NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, builder.build());
+    /**
+     * Змінюємо гучність самі, без системної панелі. Якщо віддати кнопку системі, то перше натискання
+     * лише показує панель гучності, broadcast не приходить, і крок губиться.
+     */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+            receiver.changeVolume(AudioManager.ADJUST_RAISE);
+            return true;
         }
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            receiver.changeVolume(AudioManager.ADJUST_LOWER);
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    /** «+» — крок ліворуч. */
+    @Override
+    public void onVolumeUp() {
+        move(-1);
+    }
+
+    /** «−» — крок праворуч. */
+    @Override
+    public void onVolumeDown() {
+        move(1);
+    }
+
+    private void move(int direction) {
+        float step = STEP_DP * getResources().getDisplayMetrics().density;
+        float maxX = platform.getWidth() - hero.getWidth(); // далі — край платформи
+        targetX = Math.max(0, Math.min(maxX, targetX + direction * step));
+
+        hero.setScaleX(direction); // персонаж дивиться туди, куди йде
+        hero.animate().translationX(targetX).setDuration(180);
     }
 }

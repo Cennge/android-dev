@@ -1,12 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Практика · Сповіщення</string>
-    <string name="title">Сповіщення</string>
-    <string name="subtitle">Введи заголовок і текст — і надішли собі сповіщення</string>
-    <string name="label_title">Заголовок</string>
-    <string name="label_text">Опис</string>
-    <string name="default_title">Моє перше сповіщення 🔔</string>
-    <string name="default_text">Це моє власне сповіщення з практики з Android. Домашку зроблено, можна йти пити каву ☕</string>
-    <string name="send">Надіслати сповіщення</string>
-    <string name="channel_name">Практика</string>
-    <string name="no_permission">Дозволь сповіщення в налаштуваннях</string>
+    <string name="app_name">Персонаж на платформі</string>
+    <string name="hint">Кнопки гучності:   ← «+»     «−» →</string>
+    <string name="hero">Персонаж</string>
 </resources>
