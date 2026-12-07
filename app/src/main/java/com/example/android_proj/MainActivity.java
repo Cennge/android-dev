@@ -1,91 +1,57 @@
 package com.example.android_proj;
 
-import android.Manifest;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.TextView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
-import androidx.core.app.NotificationManagerCompat;
-import androidx.core.content.ContextCompat;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String CHANNEL_ID = "practice_channel";
-    private static final int NOTIFICATION_ID = 1;
+    /** Колекція, яку записуємо. */
+    private final List<Cat> cats = List.of(
+            new Cat("Мурчик", 3, 4.2f, true),
+            new Cat("Сніжок", 1, 2.8f, false),
+            new Cat("Барсик", 7, 5.6f, true),
+            new Cat("Рудик", 2, 3.9f, true),
+            new Cat("Багіра", 5, 4.7f, true),
+            new Cat("Том", 4, 5.1f, false),
+            new Cat("Пушинка", 6, 3.4f, true),
+            new Cat("Вуглик", 2, 4.0f, false),
+            new Cat("Симба", 8, 6.3f, true),
+            new Cat("Кекс", 1, 2.5f, false));
 
-    private EditText editTitle;
-    private EditText editText;
-
-    // з Android 13 на сповіщення потрібен дозвіл POST_NOTIFICATIONS
-    private final ActivityResultLauncher<String> permissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) {
-                    showNotification();
-                } else {
-                    Toast.makeText(this, R.string.no_permission, Toast.LENGTH_SHORT).show();
-                }
-            });
+    private CatStorage storage;
+    private TextView textResult;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        editTitle = findViewById(R.id.editTitle);
-        editText = findViewById(R.id.editText);
+        storage = new CatStorage(this);
+        textResult = findViewById(R.id.textResult);
 
-        createChannel();
-
-        findViewById(R.id.btnSend).setOnClickListener(v -> {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                    == PackageManager.PERMISSION_GRANTED) {
-                showNotification();
-            } else {
-                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-            }
+        findViewById(R.id.btnSave).setOnClickListener(v -> {
+            storage.save(cats);
+            textResult.setText(getString(R.string.saved, cats.size()));
         });
+        findViewById(R.id.btnLoad).setOnClickListener(v -> showCats(storage.load()));
     }
 
-    /** Канал сповіщень (обов'язковий з Android 8). */
-    private void createChannel() {
-        NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH);
-        getSystemService(NotificationManager.class).createNotificationChannel(channel);
-    }
-
-    /** Створює сповіщення з моїм заголовком і описом. */
-    private void showNotification() {
-        String title = editTitle.getText().toString();
-        String text = editText.getText().toString();
-
-        // натискання на сповіщення відкриває застосунок
-        Intent intent = new Intent(this, MainActivity.class)
-                .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                this, 0, intent, PendingIntent.FLAG_IMMUTABLE);
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(title)
-                .setContentText(text)
-                .setStyle(new NotificationCompat.BigTextStyle().bigText(text)) // довгий опис повністю
-                .setColor(ContextCompat.getColor(this, R.color.cennge_primary))
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setContentIntent(pendingIntent)
-                .setAutoCancel(true);
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED) {
-            NotificationManagerCompat.from(this).notify(NOTIFICATION_ID, builder.build());
+    private void showCats(List<Cat> loaded) {
+        if (loaded.isEmpty()) {
+            textResult.setText(R.string.empty);
+            return;
         }
+        StringBuilder text = new StringBuilder(getString(R.string.loaded, loaded.size())).append("\n");
+        for (int i = 0; i < loaded.size(); i++) {
+            Cat cat = loaded.get(i);
+            text.append("\n").append(getString(R.string.cat_row,
+                    i + 1, cat.getName(), cat.getAge(), cat.getWeight(),
+                    getString(cat.isVaccinated() ? R.string.vaccinated : R.string.not_vaccinated)));
+        }
+        textResult.setText(text);
     }
 }

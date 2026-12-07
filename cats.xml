@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="cat_1_vaccinated" value="false" />
+    <boolean name="cat_8_vaccinated" value="true" />
+    <int name="cat_5_age" value="4" />
+    <string name="cat_4_name">Багіра</string>
+    <string name="cat_7_name">Вуглик</string>
+    <int name="cat_4_age" value="5" />
+    <boolean name="cat_5_vaccinated" value="false" />
+    <string name="cat_2_name">Барсик</string>
+    <int name="cat_0_age" value="3" />
+    <int name="cat_6_age" value="6" />
+    <boolean name="cat_7_vaccinated" value="false" />
+    <int name="cat_9_age" value="1" />
+    <boolean name="cat_4_vaccinated" value="true" />
+    <boolean name="cat_0_vaccinated" value="true" />
+    <string name="cat_6_name">Пушинка</string>
+    <int name="cat_1_age" value="1" />
+    <string name="cat_0_name">Мурчик</string>
+    <float name="cat_7_weight" value="4.0" />
+    <string name="cat_3_name">Рудик</string>
+    <float name="cat_8_weight" value="6.3" />
+    <boolean name="cat_6_vaccinated" value="true" />
+    <int name="cat_7_age" value="2" />
+    <string name="cat_9_name">Кекс</string>
+    <int name="count" value="10" />
+    <float name="cat_3_weight" value="3.9" />
+    <float name="cat_4_weight" value="4.7" />
+    <int name="cat_2_age" value="7" />
+    <boolean name="cat_3_vaccinated" value="true" />
+    <float name="cat_9_weight" value="2.5" />
+    <float name="cat_2_weight" value="5.6" />
+    <float name="cat_5_weight" value="5.1" />
+    <float name="cat_6_weight" value="3.4" />
+    <float name="cat_1_weight" value="2.8" />
+    <float name="cat_0_weight" value="4.2" />
+    <boolean name="cat_2_vaccinated" value="true" />
+    <string name="cat_8_name">Симба</string>
+    <string name="cat_5_name">Том</string>
+    <boolean name="cat_9_vaccinated" value="false" />
+    <int name="cat_8_age" value="8" />
+    <int name="cat_3_age" value="2" />
+    <string name="cat_1_name">Сніжок</string>
+</map>

@@ -1,12 +1,14 @@
 <resources>
-    <string name="app_name">Практика · Сповіщення</string>
-    <string name="title">Сповіщення</string>
-    <string name="subtitle">Введи заголовок і текст — і надішли собі сповіщення</string>
-    <string name="label_title">Заголовок</string>
-    <string name="label_text">Опис</string>
-    <string name="default_title">Моє перше сповіщення 🔔</string>
-    <string name="default_text">Це моє власне сповіщення з практики з Android. Домашку зроблено, можна йти пити каву ☕</string>
-    <string name="send">Надіслати сповіщення</string>
-    <string name="channel_name">Практика</string>
-    <string name="no_permission">Дозволь сповіщення в налаштуваннях</string>
+    <string name="app_name">Коти · SharedPreferences</string>
+    <string name="title">Коти</string>
+    <string name="subtitle">Колекція з 10 котів у SharedPreferences</string>
+    <string name="save">Записати</string>
+    <string name="load">Прочитати</string>
+    <string name="start">Натисни «Записати», а потім «Прочитати».</string>
+    <string name="saved">Записано котів: %1$d\n\nФайл: shared_prefs/cats.xml</string>
+    <string name="loaded">Прочитано котів: %1$d</string>
+    <string name="empty">У файлі ще нічого немає. Спочатку натисни «Записати».</string>
+    <string name="cat_row">%1$d. %2$s: вік %3$d, %4$.1f кг, %5$s</string>
+    <string name="vaccinated">щеплення є</string>
+    <string name="not_vaccinated">без щеплень</string>
 </resources>
