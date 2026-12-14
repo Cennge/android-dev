@@ -38,6 +38,7 @@
 | [`practice13-hardware-keys`](https://github.com/Cennge/android-dev/tree/practice13-hardware-keys) | Практика — апаратні клавіші гучності рухають персонажа по платформі (`BroadcastReceiver`), Java |
 | [`practice14-shared-prefs`](https://github.com/Cennge/android-dev/tree/practice14-shared-prefs) | Практика — колекція з 10 об’єктів `Cat` у SharedPreferences: записати і прочитати, Java |
 | [`practice15-content-provider`](https://github.com/Cennge/android-dev/tree/practice15-content-provider) | Практика — два застосунки: `ContentProvider` зі студентами і читання через `ContentResolver`, Java |
+| [`practice16-firebase-messenger`](https://github.com/Cennge/android-dev/tree/practice16-firebase-messenger) | Практика — месенджер на Firebase Realtime Database, Java |
 
 ## Можливості
 
