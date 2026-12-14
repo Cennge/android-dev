@@ -1,0 +1,3 @@
+/build
+# ключі Firebase не публікуємо: кожен кладе свій файл з консолі Firebase
+google-services.json

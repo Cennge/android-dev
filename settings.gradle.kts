@@ -23,5 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-proj"
-include(":provider") // застосунок 1: база студентів + ContentProvider
-include(":resolver") // застосунок 2: читає дані через ContentResolver
+include(":app") // месенджер на Firebase Realtime Database

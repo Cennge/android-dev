@@ -1,28 +1,28 @@
-# Практика — ContentProvider між двома застосунками
+# Практика — месенджер на Firebase Realtime Database
 
-Завдання: перший застосунок — з контент-провайдером, другий отримує його дані через `ContentResolver`.
-На одному скріні видно, які дані надавались, на другому — як їх отримали.
+Завдання: зібрати приклад месенджера, який відправляє повідомлення в БД Firebase;
+зробити зовнішній вигляд кращим, мають бути видні повідомлення.
 
-| «Провайдер»: які дані надає | «Резолвер»: що отримав |
-|:---:|:---:|
-| ![Провайдер](screenshots/01_provider.png) | ![Резолвер](screenshots/02_resolver.png) |
+<img src="screenshots/01_chat.png" width="360" alt="Чат">
 
-## Рішення (Java)
+## Що вміє (Java)
 
-Один проєкт, два модулі — два окремі застосунки:
+- Повідомлення пишуться у вузол `messages` Realtime Database: `push()` дає унікальний ключ,
+  а час ставить сервер (`ServerValue.TIMESTAMP`).
+  Кожне повідомлення — [`Message`](app/src/main/java/com/example/messenger/Message.java): `author`, `text`, `time`.
+- `ChildEventListener` спершу віддає наявні повідомлення, потім кожне нове одразу, як воно зʼявиться в базі.
+  Якщо відкрити чат на двох пристроях, повідомлення приходять без оновлення.
+- У шапці — статус зʼєднання (службовий вузол `.info/connected`) і кількість повідомлень.
+- Свої повідомлення — помаранчеві праворуч, чужі — ліворуч з аватаром-літерою та імʼям; у кожного автора свій колір.
+  Кілька повідомлень поспіль від одного автора складаються в групу.
+- Швидкі відповіді-чіпи над полем вводу; імʼя в чаті зберігається в SharedPreferences, змінюється кнопкою в шапці.
 
-| Модуль | Що робить |
-|---|---|
-| [`provider`](provider/src/main/java/com/example/provider) | SQLite-база студентів ([`StudentDbHelper`](provider/src/main/java/com/example/provider/StudentDbHelper.java)) і [`StudentContentProvider`](provider/src/main/java/com/example/provider/StudentContentProvider.java), що віддає її назовні |
-| [`resolver`](resolver/src/main/java/com/example/resolver/MainActivity.java) | `getContentResolver().query(...)` за адресою `content://com.example.provider.students/students`, показує результат у `ListView` через `SimpleCursorAdapter` |
-
-- `UriMatcher` розрізняє `…/students` (усі студенти) і `…/students/3` (один студент за `_id`).
-- Провайдер оголошено в маніфесті з `exported="true"`, тож його можуть читати інші застосунки.
-  Система сама запускає процес «Провайдера», навіть якщо він закритий.
-- У маніфесті «Резолвера» є `<queries><provider android:authorities="…"/></queries>`: з Android 11 інакше чужий провайдер не видно.
-
-Перевірити з консолі: `adb shell content query --uri content://com.example.provider.students/students/3`
+Код: [`MainActivity`](app/src/main/java/com/example/messenger/MainActivity.java),
+[`MessageAdapter`](app/src/main/java/com/example/messenger/MessageAdapter.java).
 
 ## Запуск
 
-Встановити обидва застосунки (`./gradlew installDebug`, JDK 21, Android 13 / API 33+) і відкрити «Резолвер».
+1. У консолі Firebase створити **Realtime Database** (режим *test mode*).
+2. Додати Android-застосунок з package name `com.example.messenger`, завантажити `google-services.json`
+   і покласти його в папку `app/`. Файл не публікується в репозиторії (є в `.gitignore`).
+3. `./gradlew installDebug` (JDK 21, Android 13 / API 33+).

@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Месенджер</string>
+    <string name="chat_title">Чат групи</string>
+    <string name="status_online">● у мережі · %1$s</string>
+    <string name="status_offline">○ немає зʼєднання з Firebase</string>
+    <plurals name="messages_count">
+        <item quantity="one">%1$d повідомлення</item>
+        <item quantity="few">%1$d повідомлення</item>
+        <item quantity="many">%1$d повідомлень</item>
+        <item quantity="other">%1$d повідомлень</item>
+    </plurals>
+    <string name="hint_message">Повідомлення…</string>
+    <string name="send">Надіслати</string>
+    <string name="empty">Повідомлень ще немає.\nНапишіть першим 👋</string>
+    <string name="name_title">Як вас звати?</string>
+    <string name="name_hint">Імʼя в чаті</string>
+    <string name="ok">Готово</string>
+    <string name="send_error">Не вдалося надіслати: %1$s</string>
+    <string name="read_error">Немає доступу до бази: %1$s</string>
+    <string-array name="quick_replies">
+        <item>👋 Привіт!</item>
+        <item>Зараз буду</item>
+        <item>👍</item>
+        <item>Дякую!</item>
+        <item>Хто здав практику?</item>
+    </string-array>
+</resources>
