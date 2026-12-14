@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Резолвер</string>
+    <string name="title">Резолвер</string>
+    <string name="subtitle">Ці дані отримано з іншого застосунку через ContentResolver</string>
+    <string name="count">Студентів: %1$d</string>
+    <string name="student_info">Група %1$s · середній бал %2$.1f</string>
+    <string name="load">Отримати ще раз</string>
+    <string name="no_provider">Не вдалося отримати дані: застосунок «Провайдер» не встановлено.</string>
+</resources>

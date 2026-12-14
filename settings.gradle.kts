@@ -23,5 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-proj"
-include(":sender")   // застосунок 1: кнопка, що надсилає broadcast
-include(":receiver") // застосунок 2: BroadcastReceiver
+include(":provider") // застосунок 1: база студентів + ContentProvider
+include(":resolver") // застосунок 2: читає дані через ContentResolver

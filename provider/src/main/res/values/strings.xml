@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Провайдер</string>
+    <string name="title">Провайдер</string>
+    <string name="subtitle">Ці дані застосунок віддає через ContentProvider</string>
+    <string name="count">Студентів: %1$d</string>
+    <string name="student_info">Група %1$s · середній бал %2$.1f</string>
+    <string name="authority">content://com.example.provider.students/students</string>
+</resources>
